@@ -1,0 +1,38 @@
+package junit;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class LogoPresentPg {
+	ChromeDriver driver;
+	@Before
+	public void setUp() {
+		driver=new ChromeDriver();
+		driver.get("https://mail.rediff.com/cgi-bin/login.cgi");
+		driver.manage().window().maximize();
+		
+	}
+	@Test
+	public void logoPresent() {
+		WebElement logo = driver.findElement(By.xpath("html/body/div/div/div/a/img"));
+		
+		
+	 if(logo.isDisplayed())
+	 {
+		 System.out.println("logo present");
+	 }
+	 
+	 else {
+		 System.out.println("logo is absent");
+	 }
+	}
+	@After
+	public void tearDown() {
+		driver.close();
+	}
+
+}
